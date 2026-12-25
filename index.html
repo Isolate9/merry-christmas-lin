@@ -1,14 +1,14 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08020a">
   <meta name="robots" content="noindex, nofollow">
-  <title>For Lin 路 A Christmas Gift</title>
-  <meta name="description" content="鐐瑰紑绀肩洅锛屾敹涓嬭繖浠界粰 Lin 鐨勫湥璇炵绂忋€?>
-  <meta property="og:title" content="For Lin 路 A Christmas Gift">
-  <meta property="og:description" content="鐐瑰紑绀肩洅锛屾敹涓嬭繖浠界粰 Lin 鐨勫湥璇炵绂忋€?>
+  <title>For Lin · A Christmas Gift</title>
+  <meta name="description" content="点开礼盒，收下这份给 Lin 的圣诞祝福。">
+  <meta property="og:title" content="For Lin · A Christmas Gift">
+  <meta property="og:description" content="点开礼盒，收下这份给 Lin 的圣诞祝福。">
   <meta property="og:image" content="https://isolate9.github.io/merry-christmas-lin/poster.jpg">
   <meta property="og:url" content="https://isolate9.github.io/merry-christmas-lin/">
   <meta property="og:type" content="website">
@@ -351,16 +351,16 @@
          playsinline webkit-playsinline preload="auto"
          controlslist="nodownload noplaybackrate noremoteplayback"
          disablepictureinpicture
-         aria-label="缁?Lin 鐨勫湥璇炵绂?></video>
+         aria-label="给 Lin 的圣诞祝福"></video>
 
-  <div id="rotateHint" aria-hidden="true">妯睆瑙傜湅鏇存竻鏅?/div>
+  <div id="rotateHint" aria-hidden="true">横屏观看更清晰</div>
 
   <button id="start" type="button" disabled
-          aria-label="鐐瑰嚮绀肩洅锛屾墦寮€缁?Lin 鐨勫湥璇炵绂?>
+          aria-label="点击礼盒，打开给 Lin 的圣诞祝福">
     <span id="halo" aria-hidden="true"></span>
     <span id="forLin" aria-hidden="true">For Lin</span>
     <span id="prompt" aria-hidden="true">
-      <span id="promptCn">绀肩墿鍑嗗涓€?/span>
+      <span id="promptCn">礼物准备中…</span>
       <span id="promptEn">tap the gift</span>
     </span>
   </button>
@@ -370,13 +370,13 @@
   <div id="replay" aria-hidden="true">
     <div id="replayInner">
       <div class="replay-title">Merry Christmas, Lin</div>
-      <button id="replayBtn" type="button">鍐嶇湅涓€娆?/button>
+      <button id="replayBtn" type="button">再看一次</button>
     </div>
   </div>
 
   <noscript>
     <div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:#08020a;color:#fff2fa;text-align:center;font-family:Georgia,serif;">
-      璇峰惎鐢?JavaScript 鍚庢墦寮€绀肩洅銆?    </div>
+      请启用 JavaScript 后打开礼盒。</div>
   </noscript>
 
   <script>
@@ -444,13 +444,13 @@
         if (ready) return;
         ready = true;
         startBtn.disabled = false;
-        promptCn.textContent = '鐐逛竴涓嬬ぜ鐩?;
+        promptCn.textContent = '点一下礼盒';
       }
 
       if (film.readyState >= 3) enableStart();
       film.addEventListener('canplay', enableStart);
       film.addEventListener('error', () => {
-        promptCn.textContent = '绀肩洅娌℃湁鎵撳紑锛岃鍒锋柊椤甸潰';
+        promptCn.textContent = '礼盒没有打开，请刷新页面';
         loading.textContent = 'the gift could not be loaded';
       });
 
@@ -458,14 +458,14 @@
         if (busy || !ready) return;
         busy = true;
         started = true;
-        promptCn.textContent = '姝ｅ湪鎵撳紑绀肩洅鈥?;
+        promptCn.textContent = '正在打开礼盒…';
         try {
           await film.play();
           document.body.classList.add('started');
         } catch (err) {
           started = false;
           busy = false;
-          promptCn.textContent = '璇峰啀鐐逛竴涓嬬ぜ鐩?;
+          promptCn.textContent = '请再点一下礼盒';
         }
       });
 
