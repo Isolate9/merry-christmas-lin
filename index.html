@@ -1,0 +1,495 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08020a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>For Lin 路 A Christmas Gift</title>
+  <meta name="description" content="鐐瑰紑绀肩洅锛屾敹涓嬭繖浠界粰 Lin 鐨勫湥璇炵绂忋€?>
+  <meta property="og:title" content="For Lin 路 A Christmas Gift">
+  <meta property="og:description" content="鐐瑰紑绀肩洅锛屾敹涓嬭繖浠界粰 Lin 鐨勫湥璇炵绂忋€?>
+  <meta property="og:image" content="https://isolate9.github.io/merry-christmas-lin/poster.jpg">
+  <meta property="og:url" content="https://isolate9.github.io/merry-christmas-lin/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/jpeg" href="poster.jpg">
+  <link rel="preload" href="assets/GreatVibes_latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Great Vibes';
+      src: url('assets/GreatVibes_latin.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      --ink: #fff3fa;
+      --pink: #ff8fc8;
+      --deep: #08020a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050007;
+      color: var(--ink);
+      overscroll-behavior: none;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 50%, #1a0714 0%, #0b030d 52%, #030004 100%);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    #film {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: block;
+      object-fit: contain;
+      background: #050007;
+      z-index: 1;
+      outline: none;
+    }
+
+    /* The whole screen is the click target; the gift sits at the centre of the film. */
+    #start {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      z-index: 10;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #start:disabled {
+      cursor: default;
+    }
+
+    #start:focus {
+      outline: none;
+    }
+
+    #start:focus-visible #promptCn {
+      text-decoration: underline;
+      text-underline-offset: 8px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(255, 200, 231, 0.8);
+    }
+
+    #halo {
+      position: absolute;
+      left: 50%;
+      top: 51%;
+      width: min(32vw, 580px);
+      height: min(32vw, 580px);
+      display: block;
+      pointer-events: none;
+      border-radius: 50%;
+      will-change: transform, opacity;
+      background:
+        radial-gradient(circle at 50% 50%,
+          rgba(255, 240, 250, 0.26) 0%,
+          rgba(255, 166, 215, 0.19) 17%,
+          rgba(255, 90, 176, 0.10) 40%,
+          rgba(255, 60, 150, 0.035) 58%,
+          rgba(255, 40, 130, 0) 72%);
+      box-shadow:
+        0 0 80px 12px rgba(255, 94, 176, 0.16),
+        inset 0 0 75px rgba(255, 190, 229, 0.10);
+      border: 1px solid rgba(255, 211, 237, 0.16);
+      transform: translate(-50%, -50%);
+      animation: haloBreathe 4.2s ease-in-out infinite;
+    }
+
+    #halo::before {
+      content: "";
+      position: absolute;
+      inset: 17%;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 220, 240, 0.13);
+      box-shadow: 0 0 30px rgba(255, 135, 203, 0.16);
+    }
+
+    #start:not(:disabled):hover #halo {
+      filter: brightness(1.18);
+    }
+
+    @keyframes haloBreathe {
+      0%, 100% {
+        opacity: 0.80;
+        transform: translate(-50%, -50%) scale(0.985);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.035);
+      }
+    }
+
+    #forLin {
+      position: absolute;
+      top: clamp(18px, 4.8vh, 58px);
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Great Vibes', Georgia, serif;
+      font-size: clamp(32px, 3.5vw, 58px);
+      line-height: 1.1;
+      letter-spacing: 0.015em;
+      color: #fff2fa;
+      text-shadow:
+        0 0 14px rgba(255, 170, 219, 0.55),
+        0 0 42px rgba(255, 95, 178, 0.28),
+        0 2px 12px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    #prompt {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(24px, 7vh, 82px);
+      display: block;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #promptCn {
+      display: block;
+      font-family: "STKaiti", "KaiTi", "Kaiti SC", "BiauKai", serif;
+      font-size: clamp(19px, 1.65vw, 28px);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.26em;
+      color: #fff2fa;
+      text-shadow:
+        0 0 14px rgba(255, 145, 207, 0.55),
+        0 2px 9px rgba(0, 0, 0, 0.75);
+      animation: promptBreathe 3.2s ease-in-out infinite;
+    }
+
+    #promptEn {
+      display: block;
+      margin-top: 8px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-size: clamp(12px, 0.95vw, 16px);
+      letter-spacing: 0.14em;
+      color: rgba(255, 221, 239, 0.70);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    @keyframes promptBreathe {
+      0%, 100% {
+        opacity: 0.70;
+        text-shadow:
+          0 0 10px rgba(255, 145, 207, 0.32),
+          0 2px 9px rgba(0, 0, 0, 0.75);
+      }
+      50% {
+        opacity: 1;
+        text-shadow:
+          0 0 20px rgba(255, 160, 216, 0.66),
+          0 2px 9px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    body.started #start {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* After the gift is opened, keep a small portrait-phone hint in the letterbox area. */
+    #rotateHint {
+      display: none;
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      z-index: 8;
+      text-align: center;
+      font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: rgba(255, 220, 239, 0.48);
+      pointer-events: none;
+    }
+
+    @media (orientation: portrait) and (max-width: 900px) {
+      body.started #rotateHint {
+        display: block;
+      }
+    }
+
+    #replay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(20, 5, 16, 0.34), rgba(3, 0, 5, 0.78));
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    body.ended #replay {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #replayInner {
+      text-align: center;
+    }
+
+    .replay-title {
+      margin-bottom: 22px;
+      font-family: 'Great Vibes', Georgia, serif;
+      font-size: clamp(38px, 4.4vw, 70px);
+      line-height: 1.1;
+      color: #fff3fa;
+      text-shadow:
+        0 0 16px rgba(255, 150, 210, 0.55),
+        0 0 50px rgba(255, 90, 175, 0.30),
+        0 3px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    #replayBtn {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-block;
+      border: 1px solid rgba(255, 205, 234, 0.34);
+      border-radius: 999px;
+      padding: 12px 34px;
+      font-family: "STKaiti", "KaiTi", "Kaiti SC", serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: #fff2fa;
+      background: linear-gradient(135deg, rgba(255, 123, 194, 0.46), rgba(180, 48, 132, 0.38));
+      box-shadow:
+        0 8px 32px rgba(255, 80, 165, 0.18),
+        inset 0 1px 0 rgba(255, 230, 244, 0.16);
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    #replayBtn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.10);
+    }
+
+    #replayBtn:focus-visible {
+      outline: 2px solid rgba(255, 215, 238, 0.8);
+      outline-offset: 4px;
+    }
+
+    #loading {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      z-index: 9;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: rgba(255, 220, 239, 0.30);
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    body.started #loading {
+      opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #halo,
+      #promptCn {
+        animation: none;
+      }
+    }
+
+    @media (max-height: 500px) {
+      #forLin {
+        top: 8px;
+        font-size: 30px;
+      }
+      #prompt {
+        bottom: 14px;
+      }
+      #promptEn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <video id="film" poster="poster.jpg"
+         playsinline webkit-playsinline preload="auto"
+         controlslist="nodownload noplaybackrate noremoteplayback"
+         disablepictureinpicture
+         aria-label="缁?Lin 鐨勫湥璇炵绂?></video>
+
+  <div id="rotateHint" aria-hidden="true">妯睆瑙傜湅鏇存竻鏅?/div>
+
+  <button id="start" type="button" disabled
+          aria-label="鐐瑰嚮绀肩洅锛屾墦寮€缁?Lin 鐨勫湥璇炵绂?>
+    <span id="halo" aria-hidden="true"></span>
+    <span id="forLin" aria-hidden="true">For Lin</span>
+    <span id="prompt" aria-hidden="true">
+      <span id="promptCn">绀肩墿鍑嗗涓€?/span>
+      <span id="promptEn">tap the gift</span>
+    </span>
+  </button>
+
+  <div id="loading" aria-hidden="true">a little something for Lin</div>
+
+  <div id="replay" aria-hidden="true">
+    <div id="replayInner">
+      <div class="replay-title">Merry Christmas, Lin</div>
+      <button id="replayBtn" type="button">鍐嶇湅涓€娆?/button>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:#08020a;color:#fff2fa;text-align:center;font-family:Georgia,serif;">
+      璇峰惎鐢?JavaScript 鍚庢墦寮€绀肩洅銆?    </div>
+  </noscript>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const film = document.getElementById('film');
+      const startBtn = document.getElementById('start');
+      const halo = document.getElementById('halo');
+      const promptCn = document.getElementById('promptCn');
+      const promptEn = document.getElementById('promptEn');
+      const replay = document.getElementById('replay');
+      const replayBtn = document.getElementById('replayBtn');
+      const loading = document.getElementById('loading');
+
+      // Local opens use the highest-bitrate master. The public share link and
+      // non-LAN hosts use the lighter web encode so the film can stream.
+      const params = new URLSearchParams(location.search);
+      const host = location.hostname;
+      const localHost = host === '' || host === 'localhost' || host === '127.0.0.1' ||
+        host === '::1' || host === '[::1]' ||
+        /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
+      const useWeb = params.get('v') === 'web' || (!localHost && params.get('v') !== 'hd');
+      film.src = useWeb ? 'film-web.mp4' : 'film.mp4';
+
+      // It must never self-start. A click on the gift is the only thing that
+      // sets started = true and calls play() for the first time.
+      let started = false;
+      film.addEventListener('play', () => {
+        if (!started) {
+          film.pause();
+          film.currentTime = 0;
+        }
+      });
+
+      // Keep the halo centred on the gift box inside the object-fit: contain film.
+      function layoutHalo() {
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const ratio = 16 / 9;
+        let vw, vh;
+        if (W / H > ratio) {
+          vh = H;
+          vw = H * ratio;
+        } else {
+          vw = W;
+          vh = W / ratio;
+        }
+        const top = (H - vh) / 2;
+        const size = Math.min(vw * 0.32, 580);
+        halo.style.width = size + 'px';
+        halo.style.height = size + 'px';
+        halo.style.left = (W / 2) + 'px';
+        halo.style.top = (top + vh * 0.51) + 'px';
+      }
+
+      layoutHalo();
+      window.addEventListener('resize', layoutHalo, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(layoutHalo, 250));
+
+      let ready = false;
+      let busy = false;
+
+      function enableStart() {
+        if (ready) return;
+        ready = true;
+        startBtn.disabled = false;
+        promptCn.textContent = '鐐逛竴涓嬬ぜ鐩?;
+      }
+
+      if (film.readyState >= 3) enableStart();
+      film.addEventListener('canplay', enableStart);
+      film.addEventListener('error', () => {
+        promptCn.textContent = '绀肩洅娌℃湁鎵撳紑锛岃鍒锋柊椤甸潰';
+        loading.textContent = 'the gift could not be loaded';
+      });
+
+      startBtn.addEventListener('click', async () => {
+        if (busy || !ready) return;
+        busy = true;
+        started = true;
+        promptCn.textContent = '姝ｅ湪鎵撳紑绀肩洅鈥?;
+        try {
+          await film.play();
+          document.body.classList.add('started');
+        } catch (err) {
+          started = false;
+          busy = false;
+          promptCn.textContent = '璇峰啀鐐逛竴涓嬬ぜ鐩?;
+        }
+      });
+
+      film.addEventListener('ended', () => {
+        document.body.classList.add('ended');
+        replay.setAttribute('aria-hidden', 'false');
+        replayBtn.focus({ preventScroll: true });
+      });
+
+      replayBtn.addEventListener('click', async () => {
+        document.body.classList.remove('ended');
+        replay.setAttribute('aria-hidden', 'true');
+        try {
+          started = true;
+          film.currentTime = 0;
+          await film.play();
+        } catch (err) {
+          started = false;
+          // If the browser refuses an immediate replay, leave the replay button visible.
+          document.body.classList.add('ended');
+          replay.setAttribute('aria-hidden', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
